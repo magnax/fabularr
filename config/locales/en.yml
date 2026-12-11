@@ -486,7 +486,7 @@ en:
       attack:
         info: With this form you can select the weapon you want to use and the amount of force you want to apply.
         title: Hunting
-    character_info: 'Character description: %{name}'
+    character_info: Character description
     characters:
       agony: In agony
       attack:
@@ -541,6 +541,7 @@ en:
         inventory_page: Inventory
         items_here: Items
         location: Location
+        map: Map
         name_title: Name
         nearby_distance: '%{distance} in direction %{direction}'
         no_buildings_here: No buildings here

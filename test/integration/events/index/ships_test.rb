@@ -54,6 +54,21 @@ class EventsIndexShipsTest < ActionDispatch::IntegrationTest
     assert_content 'This ship is currently sailing in the direction 200 with 80 percent speed'
   end
 
+  test 'do not show exits when ship is moving' do
+    sloop = create(:ship, name: 'My Ship')
+    create(:character, name: 'Magnus', location: sloop, user: @user)
+    create(:traveller, subject: sloop, direction: 200, speed: 80)
+
+    sign_in
+    click_link 'Magnus'
+
+    assert_equal 200, page.status_code
+
+    assert_content 'My Ship - [sloop]'
+    assert_selector 'div[class="title-bar"]', text: 'Map'
+    assert_no_content 'Exits (roads)'
+  end
+
   test 'show lighthouses with proper proximity' do
     sloop = create(:ship, name: 'My Ship', coords: { x: 100, y: 100 })
     create(:character, name: 'Magnus', location: sloop, user: @user)
