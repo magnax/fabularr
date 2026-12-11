@@ -9,9 +9,10 @@ module Projects
 
     def call
       {
-        amount: project.amount,
+        amount: amount,
         items_used: items_used,
-        name: project.name(@character, short: true),
+        name: project_name,
+        owner: owner?,
         participants: participants,
         problems: problems,
         project_id: project.id,
@@ -20,14 +21,34 @@ module Projects
         resources_used: resources_used,
         run_type: run_type,
         start_day: start_day,
-        starting_character_id: project.starting_character.id,
-        starting_character_name: project.starting_character.name_for(@character),
+        starting_character_id: starting_character_id,
+        starting_character_name: starting_character_name,
         time: time_needed,
         tools_needed: tools
       }
     end
 
     private
+
+    def amount
+      project.amount
+    end
+
+    def owner?
+      project.starting_character == @character
+    end
+
+    def project_name
+      project.name(@character, short: true)
+    end
+
+    def starting_character_id
+      project.starting_character.id
+    end
+
+    def starting_character_name
+      project.starting_character.name_for(@character)
+    end
 
     def start_day
       TimeService.short_datetime(GameTime.last.datetime(project.created_at))

@@ -544,7 +544,7 @@ pl:
         inventory_page: Inwentarz
         items_here: Przedmioty
         location: Miejsce
-        map: Map
+        map: Mapa
         name_title: Nazwa
         nearby_distance: '%{distance} w kierunku %{direction}'
         no_buildings_here: Nie ma żadnych budynków
