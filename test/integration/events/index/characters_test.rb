@@ -4,6 +4,7 @@ require 'test_helper'
 
 class EventsIndexCharactersTest < ActionDispatch::IntegrationTest
   def setup
+    GameTime.create!
     @user = create(:user, email: 'user@me.com')
   end
 
@@ -36,7 +37,7 @@ class EventsIndexCharactersTest < ActionDispatch::IntegrationTest
     assert_content('Location:')
     assert_content('unnamed place')
     assert_link('Magnus', href: "#{host}/en/characters/#{magnus.id}")
-    assert_link('unknown woman')
+    assert_link('a woman in her twenties')
     assert_no_link('Sid')
     assert_content('Resources')
     assert_content('Items')
@@ -62,8 +63,8 @@ class EventsIndexCharactersTest < ActionDispatch::IntegrationTest
 
     assert_equal 200, page.status_code
 
-    assert_content 'unknown woman (unnamed place)'
-    assert_link 'unknown woman', href: "#{host}/en/characters/#{town_character.id}/name"
+    assert_content 'a woman in her twenties (unnamed place)'
+    assert_link 'a woman in her twenties', href: "#{host}/en/characters/#{town_character.id}/name"
   end
 
   test "don't show characters in main location by a character in a building" do
@@ -77,7 +78,7 @@ class EventsIndexCharactersTest < ActionDispatch::IntegrationTest
 
     assert_equal 200, page.status_code
 
-    assert_no_link 'unknown woman', href: "#{host}/en/characters/#{town_character.id}/name"
+    assert_no_link 'a woman in her twenties', href: "#{host}/en/characters/#{town_character.id}/name"
   end
 
   test 'show characters in vehicles' do
@@ -91,6 +92,6 @@ class EventsIndexCharactersTest < ActionDispatch::IntegrationTest
 
     assert_equal 200, page.status_code
 
-    assert_content 'unknown woman (Turtle [small wooden cart])'
+    assert_content 'a woman in her twenties (Turtle [small wooden cart])'
   end
 end

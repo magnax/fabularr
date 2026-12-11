@@ -4,6 +4,7 @@ require 'test_helper'
 
 class CharactersNameTest < ActionDispatch::IntegrationTest
   def setup
+    GameTime.create!
     @user = create(:user)
     @current_character = create(:character, user: @user, name: 'Magnus')
     @other_character = create(:character, gender: 'K',
@@ -25,19 +26,19 @@ class CharactersNameTest < ActionDispatch::IntegrationTest
   test 'link to character name on events page' do
     sign_in_character
 
-    assert_link 'unknown woman'
+    assert_link 'a woman in her twenties'
   end
 
   test 'content for unnamed character on character name page' do
     sign_in_character
-    click_on 'unknown woman'
+    click_on 'a woman in her twenties'
 
-    assert_text 'Current name: unknown woman'
+    assert_text 'Current name: a woman in her twenties'
   end
 
   test 'change the character name' do
     sign_in_character
-    click_on 'unknown woman'
+    click_on 'a woman in her twenties'
 
     assert_difference -> { CharName.count }, 1 do
       fill_in 'New name', with: 'Ella'
@@ -49,7 +50,7 @@ class CharactersNameTest < ActionDispatch::IntegrationTest
 
   test 'change the name even if not provided' do
     sign_in_character
-    click_on 'unknown woman'
+    click_on 'a woman in her twenties'
 
     assert_difference -> { CharName.count }, 1 do
       fill_in 'New name', with: ''
@@ -84,6 +85,6 @@ class CharactersNameTest < ActionDispatch::IntegrationTest
     fill_in 'New name', with: ''
     click_on 'Change name'
 
-    assert_link 'unknown woman'
+    assert_link 'a woman in her twenties'
   end
 end

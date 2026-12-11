@@ -59,7 +59,7 @@ class CharactersShowServiceTest < ActiveSupport::TestCase
 
     res = call_service(@character, other_character.id)
 
-    assert_equal 'unknown man', res[:charname][:name]
+    assert_equal 'a man in his twenties', res[:charname][:name]
   end
 
   test 'show info about other (named)' do

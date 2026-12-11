@@ -67,7 +67,15 @@ class Character < ApplicationRecord
   end
 
   def default_name
-    gender == 'K' ? I18n.t('unknown_woman') : I18n.t('unknown_man')
+    I18n.t("default_names.#{gender.downcase}", gender: gender_adjective, decade: decade_key)
+  end
+
+  def gender_adjective
+    I18n.t("genders.adjective.#{male? ? 'his' : 'her'}")
+  end
+
+  def decade_key
+    I18n.t("default_names.decades.#{gender.downcase}#{decade}")
   end
 
   def name_for(character)

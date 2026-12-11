@@ -78,6 +78,26 @@ en:
       talk: Talk to this person
     k_is: She is in
     m_is: He is in
+  default_names:
+    k: a woman in %{gender} %{decade}
+    m: a man in %{gender} %{decade}
+    decades:
+      k20: twenties
+      m20: twenties
+      m30: thirties
+      k30: thirties
+      k40: fourties
+      m40: fourties
+      k50: fifties
+      m50: fifties
+      k60: sixties
+      m60: sixties
+      k70: seventies
+      m70: seventies
+      k80: eighties
+      m80: eighties
+      k90: nineties
+      m90: nineties
   directions:
     e: east
     ene: east-north-east
@@ -784,5 +804,3 @@ en:
         no_chars: You don't have any characters
         travel_info_html: "Travelling from %{location_name} (%{direction})"
         travel_road_info_html: "Travelling from %{start_location_name} to %{end_location_name}"
-  unknown_man: unknown man
-  unknown_woman: unknown woman

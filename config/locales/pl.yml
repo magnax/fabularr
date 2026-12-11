@@ -78,6 +78,26 @@ pl:
       talk: Mów do tej osoby
     k_is: Ona jest w
     m_is: On jest w
+  default_names:
+    k: '%{decade} kobieta'
+    m: '%{decade} mężczyzna'
+    decades:
+      k20: dwudziestoletnia
+      m20: dwudziestoletni
+      k30: trzydziestoletnia
+      m30: trzydziestoletni
+      k40: czterdziestoletnia
+      m40: czterdziestoletni
+      k50: pięćdziesięcioletnia
+      m50: pięćdziesięcioletni
+      k60: sześćdziesięcioletnia
+      m60: sześćdziesięcioletni
+      k70: siedemdziesięcioletnia
+      m70: siedemdziesięcioletni
+      k80: osiemdziesięcioletnia
+      m80: osiemdziesięcioletni
+      k90: dziewięćdziesięcioletnia
+      m90: dziewięćdziesięcioletni
   directions:
     e: wschodni
     ene: wschodnio-północno-wschodni
@@ -784,5 +804,3 @@ pl:
         no_chars: Nie masz żadnych postaci
         travel_info_html: "W podróży z %{location_name} (%{direction})"
         travel_road_info_html: "W podróży z %{start_location_name} do %{end_location_name}"
-  unknown_man: nieznany mężczyzna
-  unknown_woman: nieznana kobieta

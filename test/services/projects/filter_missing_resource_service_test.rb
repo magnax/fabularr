@@ -4,6 +4,7 @@ require 'test_helper'
 
 class ProjectsFilterMissingResourceServiceTest < ActiveSupport::TestCase
   def setup
+    GameTime.create!
     @character = create(:character)
   end
 
@@ -27,7 +28,7 @@ class ProjectsFilterMissingResourceServiceTest < ActiveSupport::TestCase
 
     res = call_service(resource)
 
-    assert_equal 'Building, started by: unknown man (800.0)', res[0][0]
+    assert_equal 'Building, started by: a man in his twenties (800.0)', res[0][0]
     assert_equal project.id, res[0][1]
   end
 end

@@ -37,7 +37,7 @@ class ProjectsShowServiceTest < ActiveSupport::TestCase
     assert_equal 2, res[:participants].length
     assert_equal [@character.id, second_character.id].sort,
                  res[:participants].pluck(:id).sort
-    assert_equal ['Magnus', 'unknown man'],
+    assert_equal ['Magnus', 'a man in his twenties'],
                  res[:participants].pluck(:name).sort
     assert_equal %w[awkwardly skillfully],
                  res[:participants].pluck(:skill).sort

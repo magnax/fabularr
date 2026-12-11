@@ -29,6 +29,10 @@
 require 'test_helper'
 
 class ProjectTest < ActiveSupport::TestCase
+  def setup
+    GameTime.create!
+  end
+
   test 'proper #name for project' do
     character = create(:character)
     second_character = create(:character)

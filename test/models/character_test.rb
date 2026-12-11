@@ -109,12 +109,14 @@ class CharacterTest < ActiveSupport::TestCase
   end
 
   test 'respond to default name' do
+    GameTime.create(created_at: Date.parse('2026-06-01'))
+
     character = create(:character, gender: 'K')
 
-    assert_equal 'unknown woman', character.default_name
+    assert_equal 'a woman in her twenties', character.default_name
 
     character.update(gender: 'M')
-    assert_equal 'unknown man', character.default_name
+    assert_equal 'a man in his twenties', character.default_name
   end
 
   test 'carrying_weight' do
@@ -177,5 +179,57 @@ class CharacterTest < ActiveSupport::TestCase
       Timecop.travel(time_end)
       assert_equal result, character.decade
     end
+
+    Timecop.unfreeze
+  end
+
+  test 'proper default name for character' do
+    time_start = Date.parse('2026-06-01')
+    GameTime.create(created_at: time_start)
+    Timecop.travel(time_start + 100.days)
+
+    character = create(:character)
+    female_character = create(:character, gender: 'K')
+    other_character = create(:character)
+
+    assert_equal 'a man in his twenties', other_character.name_for(character)
+    assert_equal 'a woman in her twenties', other_character.name_for(female_character)
+
+    Timecop.unfreeze
+  end
+
+  test 'proper default name for character - older age' do
+    time_start = Date.parse('2026-06-01')
+    GameTime.create(created_at: time_start)
+    Timecop.travel(time_start)
+
+    character = create(:character)
+    female_character = create(:character, gender: 'K')
+    other_character = create(:character)
+
+    time_end = time_start + 1010.days
+    GameTime.last.update!(updated_at: time_end)
+    Timecop.travel(time_end)
+    assert_equal 'a man in his seventies', other_character.name_for(character)
+    assert_equal 'a woman in her seventies', other_character.name_for(female_character)
+
+    Timecop.unfreeze
+  end
+
+  test 'proper default name for character (PL)' do
+    I18n.locale = 'pl'
+    time_start = Date.parse('2026-06-01')
+    GameTime.create(created_at: time_start)
+    Timecop.travel(time_start + 100.days)
+
+    character = create(:character)
+    female_character = create(:character, gender: 'K')
+    other_character = create(:character)
+
+    assert_equal 'dwudziestoletni mężczyzna', other_character.name_for(character)
+    assert_equal 'dwudziestoletnia kobieta', other_character.name_for(female_character)
+
+    I18n.locale = 'en'
+    Timecop.unfreeze
   end
 end

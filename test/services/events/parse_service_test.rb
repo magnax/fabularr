@@ -4,6 +4,7 @@ require 'test_helper'
 
 class Events::ParseServiceTest < ActiveSupport::TestCase
   def setup
+    GameTime.create!
     @current_character = create(:character, gender: 'K')
     @location = create(:location)
   end
@@ -12,9 +13,9 @@ class Events::ParseServiceTest < ActiveSupport::TestCase
     Events::ParseService.call(event, @current_character)
   end
 
-  def expected_character_link(character_id, gender = 'woman')
+  def expected_character_link(character_id, gender = 'a woman', adj = 'her')
     "<a class=\"character-name\" data-char-id=\"#{character_id}\""\
-      " href=\"/characters/#{character_id}/name\">unknown #{gender}</a>"
+      " href=\"/characters/#{character_id}/name\">#{gender} in #{adj} twenties</a>"
   end
 
   test 'parse simple event (ie. weather change)' do
@@ -45,7 +46,7 @@ class Events::ParseServiceTest < ActiveSupport::TestCase
     result = call_service(event)
 
     assert_equal 'You see '\
-                 "#{expected_character_link(character.id, 'man')} dies.", result[:body]
+                 "#{expected_character_link(character.id, 'a man', 'his')} dies.", result[:body]
   end
 
   test 'parse talk event from the same character' do
@@ -134,7 +135,7 @@ class Events::ParseServiceTest < ActiveSupport::TestCase
     expected_body =
       'You see ' \
       "#{expected_character_link(character1.id)} and " \
-      "#{expected_character_link(character2.id, 'man')}" \
+      "#{expected_character_link(character2.id, 'a man', 'his')}" \
       ' are going from '\
       "<a href=\"/locations/#{location.id}/name\">unnamed place</a>" \
       ' into: ' \

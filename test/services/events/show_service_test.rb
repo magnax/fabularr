@@ -4,6 +4,7 @@ require 'test_helper'
 
 class EventsShowServiceTest < ActiveSupport::TestCase # rubocop:disable Metrics/ClassLength
   def setup
+    GameTime.create(created_at: Date.parse('2026-06-01'))
     @character = create(:character)
   end
 
