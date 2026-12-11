@@ -178,7 +178,7 @@ en:
       spawn_info: "You see a new person, it's %{character_link}."
     point:
       point_inventory_note_me: You point at note "%{note}" from your inventory
-      point_inventory_note_other: You see %{character_link} pointing at note "%{note}" from his/her inventory
+      point_inventory_note_other: You see %{character_link} pointing at note "%{note}" from %{gender} inventory
       point_note_me: You point at note "%{note}"
       point_note_other: You see %{character_link} pointing at note "%{note}"
       point_person_me: You point at %{char_name}
@@ -241,6 +241,9 @@ en:
       please_login: Please login!
       please_choose_char: Please choose one character
   genders:
+    adjective:
+      her: her
+      his: his
     he: he
     herself: herself
     himself: himself

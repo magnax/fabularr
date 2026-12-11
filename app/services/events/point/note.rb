@@ -29,21 +29,24 @@ module Events
       I18n.t(
         key_body_other,
         note: note.title,
-        character_link: @character.char_id
+        character_link: @character.char_id,
+        gender: gender
       )
+    end
+
+    def gender
+      I18n.t("genders.adjective.#{@character.male? ? 'his' : 'her'}")
     end
 
     def key_body_me
       return 'events.point.point_note_me' if location_note
 
-      # TODO: Add character's gender
       'events.point.point_inventory_note_me'
     end
 
     def key_body_other
       return 'events.point.point_note_other' if location_note
 
-      # TODO: Add character's gender
       'events.point.point_inventory_note_other'
     end
 
