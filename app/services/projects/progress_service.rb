@@ -25,24 +25,17 @@ module Projects
     end
 
     def progress_project!
-      elapsed = project.elapsed
-
       project.update(elapsed: project.elapsed + elapsed_time, checked_at: DateTime.current)
-
-      log.info "#{project.reload.id}: elapsed before: #{elapsed} after: #{project.reload.elapsed}"
 
       broadcast_progress!
     end
 
     def end_or_repeat_project!
-      log.info "#{project.reload.id}: Project ended!!!!"
-
       if repeated_project?
         Projects::YieldPartialAmountService.call(project, elapsed_time)
         project.update!(checked_at: DateTime.current)
       else
         project.update!(elapsed: project.duration, checked_at: DateTime.current)
-        log.info "#{project.id}: Elapsed: #{project.reload.elapsed}"
 
         Projects::FinishService.call(project.id)
       end
