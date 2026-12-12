@@ -69,23 +69,24 @@ module Projects
       DateTime.current.to_time - (project.checked_at || project.created_at)
     end
 
+    def broadcast_progress!
+      workers.each do |worker|
+        ActionCable.server.broadcast(
+          "char_#{worker.character_id}",
+          {
+            type: 'project',
+            id: project.id,
+            progress: (project.elapsed.to_f / project.duration * 100.0).round(1)
+          }
+        )
+      end
+    end
+
     def workers
       @workers ||= project.workers.active +
                    Worker
                    .where(project_id: project.id)
                    .where('left_at > ?', project.checked_at)
-    end
-
-    def broadcast_progress!
-      # TODO: this should broadcast to characters' channels
-      ActionCable.server.broadcast(
-        "location_#{project.location_id}",
-        {
-          type: 'project',
-          id: project.id,
-          progress: (project.elapsed.to_f / project.duration * 100.0).round(1)
-        }
-      )
     end
 
     def created_after_checked?(worker)
