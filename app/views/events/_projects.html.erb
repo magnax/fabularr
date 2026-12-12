@@ -15,14 +15,14 @@
           <%= link_to fa_icon('times-rectangle-o'), '', title: 'Remove this project' %>
         </div>
         <% worker_class = @current_character.project&.id == project[:id] ? 'current-worker' : '' %>
-        <div data-project-id="<%= project[:id] %>"  style="display:inline-block;max-width:650px;" class="<%= worker_class %>">
+        <div data-project-id="<%= project[:id] %>" style="display:inline-block;max-width:650px;" class="<%= worker_class %>">
           <%= project[:name].html_safe %>
           <% if project[:ready] %>
             <%= "\u2714" %>
           <% else %>
             <%= "\u2718" %>
           <% end %>
-          (<span id="percent-<%= project[:id] %>"><%= project[:progress] %></span>%), 
+          (<span data-percent-id="<%= project[:id] %>"><%= project[:progress] %></span>%), 
           <%= t('projects.started_by', 
                  char_url: project[:starting_character_link]).html_safe %>
         </div>

@@ -1,11 +1,13 @@
 function dispatchProgress(id: number, progress: string) {
-  const element = document.getElementById(`percent-${id}`)
+  const elements = document.querySelectorAll(`[data-percent-id="${id}"]`);
 
-  if (!element) {
+  if (!elements) {
     return;
   }
 
-  element.innerHTML = progress;
+  elements.forEach((el) => {
+    el.innerHTML = progress;
+  });
 };
 
 
