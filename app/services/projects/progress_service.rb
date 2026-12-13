@@ -8,7 +8,6 @@ module Projects
 
     def call
       return unless pending_project?
-      return unless project.workers.any? || automatic?
       return unless workers.any? || automatic?
 
       if (project.duration - project.elapsed) > elapsed_time
