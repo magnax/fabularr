@@ -52,16 +52,19 @@ class ProjectsMachineryDestroyServiceTest < ActiveSupport::TestCase
   test 'destroys project but returns materials to the ground' do
     create_recipe!
 
-    project = create(:project, :machinery, recipe: @recipe,
+    project = create(:project, :machinery, recipe: @recipe, elapsed: 0,
                                            location: @location, starting_character: @character)
     create(:project_description, :resource_in,
            project: project, subject: @meat, amount: 300, amount_needed: 600)
     create(:project_description, :resource_in,
            project: project, subject: @dung, amount: 0, amount_needed: 500)
+    create(:project_description, :resource_out,
+           project: project, subject: @grilled_meat, amount: 200, amount_needed: 0)
     create(:inventory_object, character: @character, subject: @dung,
                               amount: 14_701)
 
     assert_difference -> { Project.count } => -1,
+                      -> { ProjectDescription.count } => -3,
                       -> { LocationObject.count } => 1 do
       call_service(project.id)
     end
@@ -85,6 +88,31 @@ class ProjectsMachineryDestroyServiceTest < ActiveSupport::TestCase
     end
   end
 
-  # TODO: Edge cases:
-  # - return proportional amount of already produced result and remaining resources
+  test 'destroying project in progress yields materials and products' do
+    create_recipe!
+
+    project = create(:project, :machinery, recipe: @recipe,
+                                           duration: 600, elapsed: 300,
+                                           location: @location, starting_character: @character)
+    create(:project_description, :resource_in,
+           project: project, subject: @meat, amount: 600, amount_needed: 600)
+    create(:project_description, :resource_in,
+           project: project, subject: @dung, amount: 500, amount_needed: 500)
+    create(:project_description, :resource_out,
+           project: project, subject: @grilled_meat, amount: 200, amount_needed: 0)
+
+    assert_difference -> { Project.count } => -1,
+                      -> { ProjectDescription.count } => -3,
+                      -> { InventoryObject.count } => 3 do
+      call_service(project.id)
+    end
+
+    inv_meat = @character.reload.inventory_objects.resource.where(subject: @meat).sole
+    inv_dung = @character.inventory_objects.resource.where(subject: @dung).sole
+    inv_grilled_meat = @character.inventory_objects.resource.where(subject: @grilled_meat).sole
+
+    assert_equal 300, inv_meat.amount
+    assert_equal 250, inv_dung.amount
+    assert_equal 100, inv_grilled_meat.amount
+  end
 end

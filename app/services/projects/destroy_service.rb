@@ -22,14 +22,33 @@ module Projects
     end
 
     def release_resources!
-      project.project_descriptions.resource_in.each do |description|
-        unless description.amount.zero?
-          InventoryObjects::IncreaseAmountService.call(
-            @character, description.subject.key, description.amount
-          )
+      if project.elapsed.zero?
+        project.project_descriptions.resource_in.each do |description|
+          yield_resource(description)
         end
-        description.destroy!
+      else
+        release_materials_and_products!
       end
+    end
+
+    def release_materials_and_products!
+      fraction = project.elapsed / project.duration.to_f
+
+      project.project_descriptions.resource_in.each do |description|
+        yield_resource(description, fraction)
+      end
+
+      project.project_descriptions.resource_out.each do |description|
+        yield_resource(description, fraction)
+      end
+    end
+
+    def yield_resource(description, fraction = 1)
+      return if description.amount.zero?
+
+      InventoryObjects::IncreaseAmountService.call(
+        @character, description.subject.key, (description.amount * fraction).round.to_i
+      )
     end
 
     def project
