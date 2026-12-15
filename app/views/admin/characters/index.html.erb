@@ -6,6 +6,9 @@
       <td>User ID</td>
       <td>Location</td>
       <td>Gender</td>
+      <td>Damage</td>
+      <td>Hunger</td>
+      <td>Travel?</td>
       <td>Coords</td>
     </tr>
   </thead>
@@ -25,6 +28,9 @@
           <% end %>
         </td>
         <td><%= character[:gender] %></td>
+        <td><%= character[:damage] %></td>
+        <td><%= character[:hunger] %></td>
+        <td><%= character[:travel] %></td>
         <td><%= coords(character) %></td>
       </tr>
     <% end %>

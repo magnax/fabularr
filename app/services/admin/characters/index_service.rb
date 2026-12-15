@@ -18,13 +18,15 @@ module Admin
 
     def characters
       Character.all.map do |character|
-        character.as_json(only: %i[id coords gender location_id user_id]).merge(
-          {
-            location_name: location_name(character),
-            x: character.coords&.x,
-            y: character.coords&.y
-          }
-        ).with_indifferent_access
+        character.as_json(only: %i[id coords damage gender hunger location_id user_id])
+                 .merge(
+                   {
+                     location_name: location_name(character),
+                     travel: character.travelling? ? 'T' : nil,
+                     x: character.coords&.x,
+                     y: character.coords&.y
+                   }
+                 ).with_indifferent_access
       end
     end
 
