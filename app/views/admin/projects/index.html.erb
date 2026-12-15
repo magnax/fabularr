@@ -1,0 +1,36 @@
+<h2>Projects (<%= projects.length %>)</h2>
+<table border="1">
+  <thead>
+    <tr style="font-size:0.9em;font-weight:bold;">
+      <td>ID</td>
+      <td>Location</td>
+      <td>Owner</td>
+      <td>Elapsed</td>
+      <td>Duration</td>
+      <td>Name</td>
+      <td>Actions</td>
+    </tr>
+  </thead>
+  <tbody>
+    <% projects.each do |project| %>
+      <tr>
+        <td><%= link_to project[:id], admin_project_url(project[:id]) %></td>
+        <td>
+          <%= link_to(
+            "#{project[:location_name]} (#{project[:location_id]})",
+            admin_location_url(project[:location_id])
+            ) %>
+        </td>
+        <td><%= project[:owner_name] %> (<%= project[:owner_id] %>)</td>
+        <td><%= project[:elapsed] %></td>
+        <td><%= project[:duration] %></td>
+        <td><%= project[:name] %></td>
+        <td>
+          <% if project[:elapsed] >= project[:duration] %>
+            <%= link_to 'Zakończ', admin_project_finish_url(project[:id]) %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

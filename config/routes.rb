@@ -97,6 +97,9 @@ Fabularr::Application.routes.draw do
 
     resources :characters
     resources :locations
+    resources :projects do
+      get :finish
+    end
     resources :ships
 
     get 'status', to: 'status#index'
