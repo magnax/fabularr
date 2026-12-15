@@ -1,10 +1,10 @@
 <h2>Characters (<%= characters.length %>)</h2>
-<table>
+<table border="1">
   <thead>
-    <tr>
+    <tr style="font-size:0.9em;font-weight:bold;">
       <td>ID</td>
       <td>User ID</td>
-      <td>Location ID</td>
+      <td>Location</td>
       <td>Gender</td>
       <td>Coords</td>
     </tr>
@@ -12,16 +12,19 @@
   <tbody>
     <% characters.each do |character| %>
       <tr>
-        <td><%= character.id %></td>
-        <td><%= character.user_id %></td>
+        <td><%= character[:id] %></td>
+        <td><%= character[:user_id] %></td>
         <td>
-          <% if character.location %>
-            <%= link_to character.location_id, admin_location_url(character.location_id) %>
+          <% if character[:location_id] %>
+            <%= link_to(
+              "#{character[:location_name]} (#{character[:location_id]})",
+              admin_location_url(character[:location_id])
+            ) %>
           <% else %>
             -
           <% end %>
         </td>
-        <td><%= character.gender %></td>
+        <td><%= character[:gender] %></td>
         <td><%= coords(character) %></td>
       </tr>
     <% end %>

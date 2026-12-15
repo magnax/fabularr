@@ -2,7 +2,7 @@
 
 class Admin::CharactersController < Admin::ApplicationController
   def index
-    render locals: { characters: Character.all, breadcrumbs: breadcrumbs }
+    render locals: Admin::Characters::IndexService.call(current_user, breadcrumbs)
   end
 
   private

@@ -2,7 +2,7 @@
 
 class Admin::Project < Project
   def location_name(admin)
-    location.location_name(admin) || location.name
+    location.location_name(admin)&.name || location.name
   end
 
   def owner_id
