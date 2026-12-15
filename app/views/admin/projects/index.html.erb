@@ -8,6 +8,7 @@
       <td>Elapsed</td>
       <td>Duration</td>
       <td>Name</td>
+      <td>Workers</td>
       <td>Actions</td>
     </tr>
   </thead>
@@ -25,8 +26,9 @@
         <td><%= project[:elapsed] %></td>
         <td><%= project[:duration] %></td>
         <td><%= project[:name] %></td>
+        <td><%= project[:active_workers_count] %></td>
         <td>
-          <% if project[:elapsed] >= project[:duration] %>
+          <% if project[:elapsed] >= project[:duration] && (project[:active_workers_count] > 0) %>
             <%= link_to 'Zakończ', admin_project_finish_url(project[:id]) %>
           <% end %>
         </td>

@@ -17,11 +17,12 @@ module Admin
     private
 
     def projects
-      Admin::Project.all.map do |project|
+      all_projects.map do |project|
         project.as_json(
           only: %i[id location_id elapsed duration],
           methods: %i[owner_id]
         ).merge({
+                  active_workers_count: project.workers.active.length,
                   location_name: project.location_name(character),
                   name: project.name(character, short: true),
                   owner_name: project.starting_character_name(character)
@@ -29,8 +30,12 @@ module Admin
       end
     end
 
+    def all_projects
+      Admin::Project.order(:id)
+    end
+
     def character
-      @admin.characters.first
+      @character ||= @admin.characters.first
     end
   end
 end
