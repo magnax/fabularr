@@ -135,7 +135,7 @@ class Character < ApplicationRecord
   end
 
   def travelling?
-    if location&.location_class&.moveable
+    if location&.moveable?
       location.travellers.active.length == 1
     else
       travellers.active.length == 1
@@ -143,7 +143,7 @@ class Character < ApplicationRecord
   end
 
   def can_start_travel?
-    !travelling? && (location&.town? || location&.location_class&.moveable)
+    !travelling? && (location&.town? || location&.moveable?)
   end
 
   def traveller
