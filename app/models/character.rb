@@ -41,7 +41,6 @@ class Character < ApplicationRecord
   has_many :inventory_objects, dependent: :destroy
   has_many :location_names, dependent: :destroy
   has_many :skills, through: :character_skills
-  has_many :travellers, dependent: :destroy, inverse_of: :subject
   has_many :visible_events, dependent: :destroy,
                             class_name: 'Event',
                             inverse_of: :receiver_character
@@ -136,17 +135,11 @@ class Character < ApplicationRecord
   end
 
   def travelling?
-    if vehicle.present?
+    if location&.location_class&.moveable
       location.travellers.active.length == 1
     else
       travellers.active.length == 1
     end
-  end
-
-  def vehicle
-    return unless location&.location_class&.moveable
-
-    location
   end
 
   def can_start_travel?
@@ -155,6 +148,10 @@ class Character < ApplicationRecord
 
   def traveller
     travellers.active.first || location.travellers.active.first
+  end
+
+  def travellers
+    Traveller.where(subject: self)
   end
 
   def visible_by?(other_character)
