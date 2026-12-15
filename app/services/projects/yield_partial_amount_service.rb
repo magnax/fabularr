@@ -47,7 +47,9 @@ module Projects
 
     def times_repeated
       @times_repeated ||= begin
-        t = @elapsed_time.to_i / @project.duration.to_i
+        new_time = @project.elapsed + @elapsed_time
+
+        t = new_time.to_i / @project.duration.to_i
         return repeat_amount if t > repeat_amount
 
         t

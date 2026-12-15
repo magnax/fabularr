@@ -133,8 +133,8 @@ class ProjectsProgressServiceTest < ActiveSupport::TestCase
     # assert resource being deposited after first repeat, description updated
     inv_stone = character.reload.inventory_objects.resource.find_by(subject_id: stone.id)
     assert_equal 10, inv_stone.amount
-    assert_equal 2, desc.reload.amount
     assert_equal 60, project.elapsed
+    assert_equal 2, desc.reload.amount
 
     # second round
     Timecop.freeze(time + 21.minutes)
