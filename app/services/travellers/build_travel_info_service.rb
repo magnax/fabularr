@@ -17,6 +17,7 @@ module Travellers
         speed: @traveller.speed.to_i,
         direction: @traveller.direction.to_i,
         percent: percent,
+        coords: @traveller.subject.coords,
         subject: subject_hash
       }
     end

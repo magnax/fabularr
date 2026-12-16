@@ -28,7 +28,13 @@
       <div class="cell cell-right">
         <% if travel_info.present? %>
           <% if travel_info[:subject][:type] == 'ship' %>
-            <%= link_to travel_info[:subject][:name], location_name_url(travel_info[:subject][:id]) %> - [<%= t("ships.#{travel_info[:subject][:class]}") %>]
+            <%= link_to(
+              travel_info[:subject][:name],
+              location_name_url(travel_info[:subject][:id]) 
+            ) %> 
+            - [<%= t("ships.#{travel_info[:subject][:class]}") %>] 
+            &lt;<%= travel_info[:coords][:x].round(2) %>, 
+                <%= travel_info[:coords][:y].round(2) %>&gt;
           <% else  %>
             <%= render 'travellers/travel_info', travel_info: travel_info, character: character, project: project %>
           <% end %>
