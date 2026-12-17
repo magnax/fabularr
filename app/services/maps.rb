@@ -94,6 +94,17 @@ module Maps
     false
   end
 
+  def self.calculate_ship_trail(traveller)
+    direction = (traveller.direction + 180) % 360
+    length = (traveller.base_speed || 0) *
+             (traveller.speed / 100) *
+             Maps::SHIP_TRAIL_SCALE
+
+    angle = direction * (Math::PI / 180)
+
+    { x: Math.sin(angle) * length, y: -Math.cos(angle) * length }
+  end
+
   def self.max_x
     full_map.columns
   end

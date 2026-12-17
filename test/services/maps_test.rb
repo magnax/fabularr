@@ -69,9 +69,9 @@ class MapsTest < ActiveSupport::TestCase
 
   test 'direction_text' do
     results = [
-      # [0, 'north'],
-      # [1, 'north'],
-      # [45, 'north-east'],
+      [0, 'north'],
+      [1, 'north'],
+      [45, 'north-east'],
       [355, 'north']
     ]
 
@@ -103,5 +103,15 @@ class MapsTest < ActiveSupport::TestCase
     traveller = create(:traveller, subject: character, road: road)
 
     assert_equal 50, Maps.calculate_percent(traveller, road)
+  end
+
+  test '#calculate_ship_trail' do
+    ship = create(:location, :ship, coords: { x: 100, y: 100 })
+    create(:character, location: ship)
+    traveller = create(:traveller, subject: ship, direction: 90, speed: 100)
+
+    res = Maps.calculate_ship_trail(traveller)
+    assert_equal(-10, res[:x].round(2))
+    assert_equal(0, res[:y].round(2))
   end
 end

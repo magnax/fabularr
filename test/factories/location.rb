@@ -25,7 +25,7 @@ FactoryBot.define do
 
     trait :ship do
       location_class { FactoryBot.create(:location_class, :ship) }
-      location_type { FactoryBot.create(:location_type, key: 'sloop') }
+      location_type { FactoryBot.create(:location_type, key: 'sloop', base_speed: 20) }
     end
   end
 end

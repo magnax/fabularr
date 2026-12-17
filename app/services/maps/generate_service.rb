@@ -79,7 +79,7 @@ module Maps
       return unless ship?
       return if traveller.speed.zero?
 
-      new_coords = calculate_ship_trail
+      new_coords = Maps.calculate_ship_trail(traveller)
 
       draw.stroke('black')
       draw.line(
@@ -87,16 +87,6 @@ module Maps
         new_coords[:x] + half_image_width, new_coords[:y] + half_image_height
       )
       draw.draw(canvas)
-    end
-
-    def calculate_ship_trail
-      direction = (traveller.direction + 180) % 360
-      length = (traveller.base_speed || 0) *
-               (traveller.speed / 100) *
-               Maps::SHIP_TRAIL_SCALE
-
-      angle = direction * (Math::PI / 180)
-      { x: (Math.cos(angle) * length), y: (Math.sin(angle) * length) }
     end
 
     def ship?
