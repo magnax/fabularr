@@ -100,6 +100,9 @@ Fabularr::Application.routes.draw do
     resources :projects do
       get :finish
     end
+    resources :recipes do
+      get :reseed, on: :collection
+    end
     resources :ships
 
     get 'status', to: 'status#index'

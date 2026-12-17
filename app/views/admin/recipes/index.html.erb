@@ -1,0 +1,29 @@
+<h2>Recipes (<%= recipes.length %>)</h2>
+<table border="1">
+  <thead>
+    <tr style="font-size:0.9em;font-weight:bold;">
+      <td>ID</td>
+      <td>Key</td>
+      <td>Type</td>
+      <td>Skill</td>
+      <td>Speed</td>
+      <td>Run type</td>
+      <td>Instructions</td>
+    </tr>
+  </thead>
+  <tbody>
+    <% recipes.each do |recipe| %>
+      <tr>
+        <td><%= recipe[:id] %></td>
+        <td><%= recipe[:key] %></td>
+        <td><%= recipe[:recipe_type] %></td>
+        <td><%= recipe[:skill] %></td>
+        <td><%= recipe[:base_speed] %></td>
+        <td><%= recipe[:run_type] %></td>
+        <td><%= recipe[:instructions_count] %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to 'Run update', reseed_admin_recipes_url %>

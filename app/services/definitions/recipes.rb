@@ -86,6 +86,7 @@ module Definitions::Recipes
     {
       key: 'sloop#ship',
       base_speed: 3000,
+      skill: 'shipbuilding',
       instructions: [
         { key: 'resource#iron', amount: 200 },
         { key: 'resource#wood', amount: 14_000 },
@@ -99,6 +100,7 @@ module Definitions::Recipes
     {
       key: 'stone_cleaver#item',
       base_speed: 3600,
+      skill: 'manufacturing_tools',
       instructions: [
         { key: 'resource#stone', amount: 300 }
       ]
@@ -106,6 +108,7 @@ module Definitions::Recipes
     {
       key: 'stone_hammer#item',
       base_speed: 3600,
+      skill: 'manufacturing_tools',
       instructions: [
         { key: 'resource#stone', amount: 100 },
         { key: 'item#stone_cleaver', amount: 1 },
@@ -119,6 +122,7 @@ module Definitions::Recipes
     {
       key: 'stone_knife#item',
       base_speed: 3600,
+      skill: 'manufacturing_tools',
       instructions: [
         { key: 'resource#stone', amount: 100 }
       ]
