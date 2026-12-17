@@ -23,8 +23,7 @@ module Admin
                    {
                      location_name: location_name(character),
                      travel: character.travelling? ? 'T' : nil,
-                     x: character.coords&.x,
-                     y: character.coords&.y
+                     coords: coords(character)
                    }
                  ).with_indifferent_access
       end
@@ -32,6 +31,15 @@ module Admin
 
     def location_name(character)
       character.location.location_name(admin_char)&.name || character.location.name
+    end
+
+    def coords(character)
+      return {} unless character.travelling?
+
+      {
+        x: character.traveller.subject.coords&.x,
+        y: character.traveller.subject.coords&.y
+      }.with_indifferent_access
     end
 
     def admin_char
