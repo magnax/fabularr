@@ -66,7 +66,7 @@ module Projects
       {
         project_name: @project.short_name.upcase_first,
         amount: out_resource_description.amount.to_i,
-        resource: I18n.tn("resources.#{out_resource_description.subject.key}")
+        resource: I18n.td("resources.#{out_resource_description.subject.key}")
       }
     end
 

@@ -63,6 +63,26 @@ class CharactersFeedServiceTest < ActiveSupport::TestCase
     assert_equal 'You eat 25 grams of your potatoes', event.body
   end
 
+  test 'eat - polish translation' do
+    I18n.locale = 'pl'
+    food = create(:resource, :raw_food, key: 'potatoes', eaten: 25)
+    inv = create(:inventory_object, character: @character, subject: food, amount: 100)
+
+    Sidekiq.testing!(:fake) do
+      assert_difference -> { Event.count } => 1 do
+        call_service
+      end
+    end
+
+    assert_equal 0, @character.reload.hunger
+    assert_equal 75, inv.reload.amount
+
+    event = Event.last
+    assert_equal 'Zjadasz 25 gramów swoich ziemniaków', event.body
+
+    I18n.locale = 'en'
+  end
+
   test 'hunger is 0 and character has not enough food - raw food' do
     food = create(:resource, :raw_food, key: 'potatoes', eaten: 100)
     create(:inventory_object, character: @character, subject: food, amount: 80)
@@ -86,6 +106,16 @@ class CharactersFeedServiceTest < ActiveSupport::TestCase
     call_service
 
     assert_equal 2, @character.reload.hunger
+  end
+
+  test 'hunger is > 0 and character has enough food - no negative hunger' do
+    @character.update!(hunger: 1)
+    food = create(:resource, :raw_food, eaten: 100)
+    create(:inventory_object, character: @character, subject: food, amount: 180)
+
+    call_service
+
+    assert_equal 0, @character.reload.hunger
   end
 
   test 'hunger is > 0 and character has not enough food - increase proportionally' do

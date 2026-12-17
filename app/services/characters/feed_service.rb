@@ -26,6 +26,7 @@ module Characters
         return if hunger_change.zero?
 
         new_hunger = character.hunger + hunger_change
+        new_hunger = 0 if new_hunger.negative?
       end
 
       character.update!(hunger: new_hunger)
@@ -77,7 +78,8 @@ module Characters
         body = I18n.t('events.eaten_all', res: resource.subject.key)
         resource.destroy
       else
-        body = I18n.t('events.eaten', amount: amount, res: resource.subject.key)
+        body = I18n.t('events.eaten', amount: amount,
+                                      res: I18n.td("resources.#{resource.subject.key}"))
       end
 
       Events::CreateAndBroadcastService.call(@character, body)
