@@ -52,4 +52,8 @@ module TimeService
   def self.short_datetime(datetime)
     "#{datetime[:day]}-#{datetime[:hour]}"
   end
+
+  def self.long_datetime(datetime)
+    "#{datetime[:day]}-#{datetime[:hour]}.#{datetime[:minute]}"
+  end
 end

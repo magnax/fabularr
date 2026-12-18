@@ -165,4 +165,25 @@ class EventsIndexTest < ActionDispatch::IntegrationTest
 
     assert_content 'Borders a lake'
   end
+
+  test 'show events with proper timestamps' do
+    time = DateTime.parse('2026-06-01 00:00')
+    event_time = time + 154.days
+    event_time += 4.hours
+    event_time += 50.minutes
+
+    GameTime.create(created_at: time)
+
+    fabular_city = create(:location, name: 'Fabular City', seashore: true)
+    character = create(:character, name: 'Magnus', location: fabular_city, user: @user)
+    create(:event, receiver_character: character, body: 'You are hungry.',
+                   created_at: event_time)
+
+    sign_in
+    click_link 'Magnus'
+
+    assert_equal 200, page.status_code
+
+    assert_content '154-2.5 You are hungry'
+  end
 end

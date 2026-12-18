@@ -72,7 +72,7 @@ module Events
     end
 
     def parsed_time
-      @event.created_at.strftime('%Y-%m-%d')
+      TimeService.long_datetime(GameTime.last.datetime(@event.created_at))
     end
   end
 end
