@@ -6,6 +6,7 @@ module Definitions::Recipes
   RECIPES = [
     {
       key: 'copper#collect',
+      skill: 'digging',
       instructions: [
         { key: 'tool#pickaxe', speed: 2 },
         { key: 'tool#bronze_pickaxe', speed: 2 }
@@ -79,6 +80,7 @@ module Definitions::Recipes
     {
       key: 'small_wooden_cart#vehicle',
       base_speed: 3000,
+      skill: 'manufacturing_vehicles',
       instructions: [
         { key: 'resource#wood', amount: 500 }
       ]
@@ -129,6 +131,7 @@ module Definitions::Recipes
     },
     {
       key: 'wood#collect',
+      skill: 'foresting',
       instructions: [
         { key: 'tool#stone_knife', speed: 1.2 },
         { key: 'tool#stone_axe', speed: 2 }

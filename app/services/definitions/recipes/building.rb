@@ -5,6 +5,7 @@ module Definitions::Recipes::Building
     {
       key: 'wood_shack#building',
       base_speed: 500,
+      skill: 'building',
       instructions: [
         { key: 'resource#wood', amount: 100 }
       ]
@@ -12,6 +13,7 @@ module Definitions::Recipes::Building
     {
       key: 'lighthouse#building',
       base_speed: 500,
+      skill: 'building',
       placement: 'outside_all',
       instructions: [
         { key: 'resource#stone', amount: 20_000 },
