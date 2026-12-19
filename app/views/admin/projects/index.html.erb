@@ -34,8 +34,16 @@ Show:
         <td><%= project[:active_workers_count] %></td>
         <td><%= project[:ready] ? 'T' : '' %></td>
         <td>
-          <% if project[:elapsed] >= project[:duration] && (project[:active_workers_count] > 0) %>
-            <%= link_to 'Zakończ', admin_project_finish_url(project[:id]) %>
+          <% if project[:pending] %>
+
+            <% if (project[:active_workers_count] > 0) %>
+              <%= link_to 'Finish', admin_project_finish_url(project[:id]) %>
+            <% end %>
+          
+            <% if project[:ready] %>
+              <%= link_to 'Adv 99%', admin_project_advance_url(project[:id]) %>
+            <% end %>
+          
           <% end %>
         </td>
       </tr>

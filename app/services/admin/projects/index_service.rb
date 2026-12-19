@@ -26,7 +26,8 @@ module Admin
                   active_workers_count: project.workers.active.length,
                   location_name: project.location_name(character),
                   name: project.name(character, short: true),
-                  owner_name: project.starting_character_name(character)
+                  owner_name: project.starting_character_name(character),
+                  pending: project.pending?
                 }).with_indifferent_access
       end
     end

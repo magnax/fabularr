@@ -98,6 +98,7 @@ Fabularr::Application.routes.draw do
     resources :characters
     resources :locations
     resources :projects do
+      get :advance
       get :finish
     end
     resources :recipes do
