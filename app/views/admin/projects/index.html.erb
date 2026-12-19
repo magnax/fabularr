@@ -1,4 +1,8 @@
 <h2>Projects (<%= projects.length %>)</h2>
+Show: 
+<%= link_to 'All', admin_projects_url(show: 'a') %>
+<%= link_to 'Pending', admin_projects_url %>
+<br /><br />
 <table border="1">
   <thead>
     <tr style="font-size:0.9em;font-weight:bold;">
@@ -9,6 +13,7 @@
       <td>Duration</td>
       <td>Name</td>
       <td>Workers</td>
+      <td>Ready?</td>
       <td>Actions</td>
     </tr>
   </thead>
@@ -27,6 +32,7 @@
         <td><%= project[:duration] %></td>
         <td><%= project[:name] %></td>
         <td><%= project[:active_workers_count] %></td>
+        <td><%= project[:ready] ? 'T' : '' %></td>
         <td>
           <% if project[:elapsed] >= project[:duration] && (project[:active_workers_count] > 0) %>
             <%= link_to 'Zakończ', admin_project_finish_url(project[:id]) %>

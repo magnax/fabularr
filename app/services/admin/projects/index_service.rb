@@ -2,9 +2,10 @@
 
 module Admin
   class Projects::IndexService < ApplicationService
-    def initialize(admin, breadcrumbs)
+    def initialize(admin, breadcrumbs, params = {})
       @admin = admin
       @breadcrumbs = breadcrumbs
+      @params = params
     end
 
     def call
@@ -19,7 +20,7 @@ module Admin
     def projects
       all_projects.map do |project|
         project.as_json(
-          only: %i[id location_id elapsed duration],
+          only: %i[id duration elapsed location_id ready],
           methods: %i[owner_id]
         ).merge({
                   active_workers_count: project.workers.active.length,
@@ -31,7 +32,18 @@ module Admin
     end
 
     def all_projects
-      Admin::Project.order(:id)
+      q = Admin::Project
+      q = if all?
+            q.all
+          else
+            q.where('elapsed < duration')
+          end
+
+      q.order(:id)
+    end
+
+    def all?
+      %w[a all].include?(@params['show']&.downcase)
     end
 
     def character

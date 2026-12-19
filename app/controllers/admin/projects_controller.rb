@@ -3,7 +3,9 @@
 class Admin::ProjectsController < Admin::ApplicationController
   def index
     # TODO: limit + pagination!
-    render locals: Admin::Projects::IndexService.call(current_user, breadcrumbs)
+    render locals: Admin::Projects::IndexService.call(
+      current_user, breadcrumbs, projects_params
+    )
   end
 
   def finish
@@ -13,6 +15,10 @@ class Admin::ProjectsController < Admin::ApplicationController
   end
 
   private
+
+  def projects_params
+    params.permit(:show)
+  end
 
   def breadcrumbs
     default_breadcrumbs << :separator << 'Projects'
