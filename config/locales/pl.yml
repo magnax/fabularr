@@ -567,8 +567,6 @@ pl:
         map: Mapa
         name_title: Nazwa
         nearby_distance: '%{distance} w kierunku %{direction}'
-        no_buildings_here: Nie ma żadnych budynków
-        no_vehicles_here: Nie ma żadnych pojazdów
         project: Projekt
         projects_here: Projekty
         resources_here: Zasoby

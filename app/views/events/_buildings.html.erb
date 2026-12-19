@@ -6,9 +6,6 @@
       <%= link_to item.display_name(@character), location_name_url(item.id) %>
     </div>
   <% end %>
-
-<% else %>
-  <%= t('views.events.index.no_vehicles_here') %>
 <% end %>
 
 <%= render 'events/ships', ships: ships %>
@@ -21,7 +18,4 @@
       <%= link_to item.display_name(@character), location_name_url(item.id) %>
     </div>
   <% end %>
-
-<% else %>
-  <%= t('views.events.index.no_buildings_here') %>
 <% end %>

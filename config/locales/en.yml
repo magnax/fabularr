@@ -567,8 +567,6 @@ en:
         map: Map
         name_title: Name
         nearby_distance: '%{distance} in direction %{direction}'
-        no_buildings_here: No buildings here
-        no_vehicles_here: No vehicles here
         project: Project
         projects_here: Projects
         resources_here: Resources
@@ -701,7 +699,7 @@ en:
         tools_needed: 'Tools:'
       show:
         amount: 'Amount:'
-        # destroy: Remove project
+        destroy: Remove project
         item_info: '%{key} (you have to add %{to_add} from needed %{needed} objects)'
         items: 'Items:'
         no_items: not all items added
