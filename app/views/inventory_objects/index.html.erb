@@ -15,7 +15,7 @@
 <% end %>
 <% resources.each do |item| %>
   <div>
-    <%= link_to t('views.inventory_objects.index.drop'), inventory_object_drop_url(item[:id]) %>
+    <%= link_to link_to fa_icon('download'), inventory_object_drop_url(item[:id]), title: t('views.inventory_objects.index.drop') %>
     <% if item[:edible] || item[:healing] %>
       <%= link_to t('views.inventory_objects.index.eat'), inventory_object_eat_url(item[:id]) %>
     <% end %>

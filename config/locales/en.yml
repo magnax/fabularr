@@ -585,6 +585,7 @@ en:
       drop:
         max_drop: You can drop max.
         submit: Drop
+        title: Drop resource
       eat:
         amount_label: Amount to eat
         title: Eating

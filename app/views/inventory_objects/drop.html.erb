@@ -1,6 +1,7 @@
-<section id="description">
+<section id="description" style="padding-bottom: 15px;">
   <div class="title-bar">
-    <%= t('views.inventory_objects.drop.title') %> 
+    <%= t('views.inventory_objects.drop.title') %>
+    <%= link_to t('views.events.index.inventory_page'), inventory_objects_url %>
   </div>
 
   <%= t('views.inventory_objects.drop.max_drop') %> <%= amount.to_i %> <%= td(unit) %> <%= td("resources.#{key}") %>

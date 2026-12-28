@@ -585,6 +585,7 @@ pl:
       drop:
         max_drop: Możesz upuścić
         submit: Upuść
+        title: Upuszczanie surowców
       eat:
         amount_label: Ilość do zjedzenia
         title: Jedzenie
