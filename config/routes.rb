@@ -83,12 +83,13 @@ Fabularr::Application.routes.draw do
     end
 
     namespace :api do
-      resources :events, only: :show do
-        get :unread, on: :collection
-      end
       resources :characters, only: [] do
         get :name
       end
+      resources :events, only: :show do
+        get :unread, on: :collection
+      end
+      resources :inventory_objects, only: :show
     end
   end
 

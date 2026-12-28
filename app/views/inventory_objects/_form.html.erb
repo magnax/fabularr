@@ -1,0 +1,6 @@
+<%= form_for :location_object, url: location_objects_url, method: 'POST' do |form| %>
+  <%= form.hidden_field :subject_id, value: subject_id %>
+  <%= form.hidden_field :subject_type, value: subject_type %>
+  <%= form.text_field :amount, value: amount %>
+  <%= form.submit t('views.inventory_objects.drop.submit') %>
+<% end %>

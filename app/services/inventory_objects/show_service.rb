@@ -2,56 +2,25 @@
 
 module InventoryObjects
   class ShowService < ApplicationService
-    def initialize(character)
+    def initialize(character, inventory_object_id)
       @character = character
+      @inventory_object_id = inventory_object_id
     end
 
     def call
       {
-        notes: notes,
-        resources: resources,
-        items: items
+        subject_id: inventory_object.subject_id,
+        subject_type: 'Resource',
+        amount: inventory_object.amount.to_i
       }
     end
 
     private
 
-    def notes
-      inventory_objects.note.map do |note|
-        {
-          id: note.id,
-          subject_id: note.subject_id,
-          title: note.subject.title,
-          editable: note.subject.editable
-        }
-      end
-    end
-
-    def resources
-      inventory_objects.resource.map do |res|
-        {
-          amount: res.amount,
-          edible: res.subject.edible?,
-          healing: res.subject.healing?,
-          id: res.id,
-          key: res.subject.key,
-          unit: res.subject.unit
-        }
-      end
-    end
-
-    def items
-      inventory_objects.item.map do |item|
-        {
-          id: item.id,
-          damage: item.subject.damage_key,
-          key: item.subject.item_type.key
-        }
-      end
-    end
-
-    def inventory_objects
-      @inventory_objects ||= @character.inventory_objects
+    def inventory_object
+      @inventory_object ||= @character.inventory_objects.resource.find_by(
+        id: @inventory_object_id
+      )
     end
   end
 end

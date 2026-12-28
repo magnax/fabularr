@@ -4,7 +4,7 @@ class InventoryObjectsController < ApplicationController
   before_action :current_character_set
 
   def index
-    render locals: InventoryObjects::ShowService.call(current_character)
+    render locals: InventoryObjects::IndexService.call(current_character)
   end
 
   def create

@@ -2,6 +2,7 @@ import { recount } from './recount.ts';
 import { toggleRecipe } from './toggle-recipe.ts';
 import clearErrors from './helpers/clear-errors.ts';
 import { initNameLinks } from './helpers/init-name-links.ts';
+import { initDropLinks } from './helpers/init-drop-take-links.ts';
 import { initSubmitButton } from './helpers/init-submit-button.ts';
 import { initCharacterList } from './helpers/init-character-list.ts';
 import { initCharacterChannel } from './channels/init-character-channel.ts';
@@ -20,6 +21,7 @@ setTimeout(clearErrors, 4000);
 document.addEventListener("DOMContentLoaded", () => {
   initSubmitButton();
   initNameLinks();
+  initDropLinks();
   subscribeTime();
   initCharacterChannel();
   initCharacterList();

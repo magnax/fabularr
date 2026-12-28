@@ -1,32 +1,43 @@
-<%= t('views.inventory_objects.index.title') %>
-
-<% notes.each do |note| %>
-  <div>
-    <%= link_to fa_icon('hand-o-right'), point_note_url(note[:subject_id]), title: t('views.notes.point') %>
-    <%= link_to t('views.inventory_objects.index.drop'), inventory_object_drop_item_url(note[:id]) %>
-    <%= link_to fa_icon('clone'), note_copy_url(note[:subject_id]), title: t('views.inventory_objects.index.copy') %>
-    <% if note[:editable] %>
-      <%= link_to fa_icon('pencil-square-o'), edit_note_url(note[:subject_id]), title: t('views.notes.edit_title') %>
-    <% end %>
-    <%= link_to fa_icon('eye'), note_url(note[:subject_id]), title: t('views.notes.read_title') %>
-    
-    <%= td('views.notes.note') %> - "<%= note[:title] %>"
+<section id="description" style="padding-bottom: 15px;">
+  <div class="title-bar">
+    <%= t('views.inventory_objects.index.title') %>
   </div>
-<% end %>
-<% resources.each do |item| %>
-  <div>
-    <%= link_to link_to fa_icon('download'), inventory_object_drop_url(item[:id]), title: t('views.inventory_objects.index.drop') %>
-    <% if item[:edible] || item[:healing] %>
-      <%= link_to t('views.inventory_objects.index.eat'), inventory_object_eat_url(item[:id]) %>
-    <% end %>
-    <%= link_to t('views.inventory_objects.index.add_to_project'), inventory_object_add_url(item[:id]) %>
-    
-    <%= item[:amount].to_i %> <%= td(item[:unit]) %> <%= td("resources.#{item[:key]}") %></div>
-<% end %>
-<% items.each do |item| %>
-  <div>
-    <%= link_to t('views.inventory_objects.index.drop'), inventory_object_drop_item_url(item[:id]) %>
-    <%= link_to t('views.inventory_objects.index.add_to_project'), inventory_object_add_url(item[:id]) %>
-    
-    <%= t("items.damage.#{item[:damage]}") %> <%= t("items.#{item[:key]}") %></div>
-<% end %>
+
+  <% notes.each do |note| %>
+    <div>
+      <%= link_to fa_icon('hand-o-right'), point_note_url(note[:subject_id]), title: t('views.notes.point') %>
+      <%= link_to t('views.inventory_objects.index.drop'), inventory_object_drop_item_url(note[:id]) %>
+      <%= link_to fa_icon('clone'), note_copy_url(note[:subject_id]), title: t('views.inventory_objects.index.copy') %>
+      <% if note[:editable] %>
+        <%= link_to fa_icon('pencil-square-o'), edit_note_url(note[:subject_id]), title: t('views.notes.edit_title') %>
+      <% end %>
+      <%= link_to fa_icon('eye'), note_url(note[:subject_id]), title: t('views.notes.read_title') %>
+      
+      <%= td('views.notes.note') %> - "<%= note[:title] %>"
+    </div>
+  <% end %>
+  <% resources.each do |item| %>
+    <div>
+      <%= link_to(
+        link_to fa_icon('download'), 
+        inventory_object_drop_url(item[:id]), 
+        title: t('views.inventory_objects.index.drop'), 
+        class: 'drop-resource-link', 
+        data: {resource_id: item[:id]}
+      ) %>
+      <% if item[:edible] || item[:healing] %>
+        <%= link_to t('views.inventory_objects.index.eat'), inventory_object_eat_url(item[:id]) %>
+      <% end %>
+      <%= link_to t('views.inventory_objects.index.add_to_project'), inventory_object_add_url(item[:id]) %>
+      
+      <%= item[:amount].to_i %> <%= td(item[:unit]) %> <%= td("resources.#{item[:key]}") %></div>
+  <% end %>
+  <% items.each do |item| %>
+    <div>
+      <%= link_to t('views.inventory_objects.index.drop'), inventory_object_drop_item_url(item[:id]) %>
+      <%= link_to t('views.inventory_objects.index.add_to_project'), inventory_object_add_url(item[:id]) %>
+      
+      <%= t("items.damage.#{item[:damage]}") %> <%= t("items.#{item[:key]}") %></div>
+  <% end %>
+
+</section>
