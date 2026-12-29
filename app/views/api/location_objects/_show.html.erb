@@ -1,0 +1,7 @@
+<%= render(
+  partial: 'location_objects/form',
+  locals: { 
+    subject_id: subject_id, subject_type: subject_type, amount: amount.to_i,
+    submit_label: t('views.location_objects.take.submit')
+  }
+) %>

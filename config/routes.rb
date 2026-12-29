@@ -90,6 +90,7 @@ Fabularr::Application.routes.draw do
         get :unread, on: :collection
       end
       resources :inventory_objects, only: :show
+      resources :location_objects, only: :show
     end
   end
 

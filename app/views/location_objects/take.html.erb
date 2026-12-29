@@ -1,8 +1,15 @@
-<%= t('views.location_objects.max_take') %> <%= amount.to_i %> <%= td(unit) %> <%= td("resources.#{key}") %>
+<section id="description" style="padding-bottom: 15px;">
+  <div class="title-bar">
+    <%= t('views.location_objects.take.title') %>
+  </div>
 
-<%= form_for :inventory_object, url: inventory_objects_url, method: 'POST' do |form| %>
-  <%= form.hidden_field :subject_id, value: subject_id %>
-  <%= form.hidden_field :subject_type, value: subject_type %>
-  <%= form.text_field :amount %>
-  <%= form.submit t('views.location_objects.take') %>
-<% end %>
+  <%= t('views.location_objects.max_take') %> <%= amount.to_i %> <%= td(unit) %> <%= td("resources.#{key}") %>
+  
+  <%= render(
+    partial: 'location_objects/form',
+    locals: { 
+      subject_id: subject_id, subject_type: subject_type, amount: amount.to_i,
+      submit_label: t('views.location_objects.take.submit')
+    }
+  ) %>
+</section>

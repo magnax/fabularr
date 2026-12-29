@@ -625,7 +625,9 @@ en:
       max_take: You can take max. 
       projects: 'Project: '
       submit: Add to project
-      take: Take
+      take:
+        submit: Take
+        title: Taking resource
     location_resources:
       new:
         title: Discover new resources!

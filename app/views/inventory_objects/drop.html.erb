@@ -7,9 +7,9 @@
   <%= t('views.inventory_objects.drop.max_drop') %> <%= amount.to_i %> <%= td(unit) %> <%= td("resources.#{key}") %>
 
   <%= render(
-  partial: 'inventory_objects/form',
-  locals: { 
-    subject_id: subject_id, subject_type: subject_type, amount: amount.to_i
-  }
-) %>
+    partial: 'inventory_objects/form',
+    locals: { 
+      subject_id: subject_id, subject_type: subject_type, amount: amount.to_i
+    }
+  ) %>
 </section>

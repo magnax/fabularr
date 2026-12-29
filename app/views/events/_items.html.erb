@@ -11,7 +11,13 @@
 
   <% resources.each do |item| %>
     <div>
-      <%= link_to fa_icon('upload'), location_object_take_url(item.id), title: t('views.location_objects.take') %>
+      <%= link_to(
+        fa_icon('upload'),
+        location_object_take_url(item.id),
+        title: t('views.location_objects.take'),
+        class: 'take-resource-link',
+        data: { resource_id: item.id }
+      ) %>
       <%= item.amount.to_i %> <%= td(item.subject.unit) %> <%= td("resources.#{item.subject.key}") %>
     </div>
   <% end %>

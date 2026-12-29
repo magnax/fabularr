@@ -23,7 +23,7 @@
         inventory_object_drop_url(item[:id]), 
         title: t('views.inventory_objects.index.drop'), 
         class: 'drop-resource-link', 
-        data: {resource_id: item[:id]}
+        data: { resource_id: item[:id] }
       ) %>
       <% if item[:edible] || item[:healing] %>
         <%= link_to t('views.inventory_objects.index.eat'), inventory_object_eat_url(item[:id]) %>
