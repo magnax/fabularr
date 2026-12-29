@@ -19,7 +19,7 @@ module Travellers
     def subject_update_coords!
       updated_coords = new_coords(subject.coords, distance)
       if proper_updated_coords?(updated_coords)
-        subject.update!(coords: updated_coords, ghash: Geohash.geohash(updated_coords))
+        subject.update!(coords: updated_coords, ghash: Geohash4.geohash(updated_coords))
       elsif distance < 1
         stop_travel!
       else
@@ -41,7 +41,7 @@ module Travellers
         next if location_type(updated_coords).is_a?(LocationType)
 
         updated_coords = new_coords(subject.coords, min_distance - 1)
-        subject.update!(coords: updated_coords, ghash: Geohash.geohash(updated_coords))
+        subject.update!(coords: updated_coords, ghash: Geohash4.geohash(updated_coords))
         stop_travel!
         break
       end
