@@ -1,3 +1,4 @@
+import './types/window.d.ts';
 import { recount } from './recount.ts';
 import { toggleRecipe } from './toggle-recipe.ts';
 import clearErrors from './helpers/clear-errors.ts';
