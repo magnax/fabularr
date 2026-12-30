@@ -9,7 +9,8 @@
   <%= render(
     partial: 'inventory_objects/form',
     locals: { 
-      subject_id: subject_id, subject_type: subject_type, amount: amount.to_i
+      subject_id: subject_id, subject_type: subject_type, amount: amount.to_i,
+      submit_label: t('views.inventory_objects.drop.submit')
     }
   ) %>
 </section>

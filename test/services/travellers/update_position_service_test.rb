@@ -94,7 +94,7 @@ class TravellersUpdatePositionServiceTest < ActiveSupport::TestCase # rubocop:di
   test 'simplest update (straight up north) in vehicle' do
     mock_maps
     coords = { x: 100, y: 100 }
-    ghash = Geohash.geohash(coords)
+    ghash = Geohash4.geohash(coords)
     cart = create(:location, :vehicle, parent_location: nil, coords: coords, ghash: ghash)
     @character.update!(location: cart)
     Timecop.freeze(@time)
@@ -106,7 +106,7 @@ class TravellersUpdatePositionServiceTest < ActiveSupport::TestCase # rubocop:di
     new_coords = { x: 100, y: 94.792 }
     assert_equal new_coords, { x: cart.reload.x.round(4), y: cart.y.round(4) }
 
-    new_ghash = Geohash.geohash(new_coords)
+    new_ghash = Geohash4.geohash(new_coords)
     assert_equal @time + 100.minutes, traveller.reload.checked_at
     assert_equal new_ghash, cart.ghash
   end

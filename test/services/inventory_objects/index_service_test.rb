@@ -2,13 +2,13 @@
 
 require 'test_helper'
 
-class InventoryObjectsShowServiceTest < ActiveSupport::TestCase
+class InventoryObjectsIndexServiceTest < ActiveSupport::TestCase
   def setup
     @character = create(:character)
   end
 
   def call_service
-    InventoryObjects::ShowService.call(@character)
+    InventoryObjects::IndexService.call(@character)
   end
 
   test 'returns resources' do

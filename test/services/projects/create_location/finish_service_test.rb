@@ -21,7 +21,7 @@ class ProjectsCreateLocationFinishServiceTest < ActiveSupport::TestCase
     set_map_expectations!(300, 200, location_type)
     starting_character = create(:character, location: nil,
                                             coords: { x: 300, y: 200 })
-    ghash = Geohash.geohash(starting_character.coords)
+    ghash = Geohash4.geohash(starting_character.coords)
     create(:traveller, subject: starting_character, speed: 0)
     project = create(:project, :create_location,
                      location: nil, starting_character: starting_character)

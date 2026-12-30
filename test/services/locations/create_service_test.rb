@@ -27,7 +27,7 @@ class LocationsCreateServiceTest < ActiveSupport::TestCase
     create(:resource, :raw_resource, key: 'sand')
     location_type = create(:location_type, key: 'beach')
     coords = ActiveRecord::Point.new(x: 200, y: 200)
-    expected_ghash = Geohash.geohash(coords)
+    expected_ghash = Geohash4.geohash(coords)
     set_map_expectations!(coords.x, coords.y, location_type)
 
     assert_difference -> { Location.count } => 1 do

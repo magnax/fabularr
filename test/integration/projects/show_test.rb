@@ -21,7 +21,7 @@ class ProjectsShowTest < ActionDispatch::IntegrationTest
     visit(path(project.id))
 
     assert_equal 200, page.status_code
-    assert_link 'Destroy'
+    assert_link 'Remove project'
   end
 
   test 'cannot remove project if not owner' do
@@ -30,6 +30,6 @@ class ProjectsShowTest < ActionDispatch::IntegrationTest
     visit(path(project.id))
 
     assert_equal 200, page.status_code
-    assert_no_link 'Destroy'
+    assert_no_link 'Remove project'
   end
 end
