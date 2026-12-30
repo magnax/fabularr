@@ -6,8 +6,8 @@
         <%= t 'views.events.index.name_title' %>: 
       </div>
       <div class="cell cell-right">
-        <%= link_to character.name_for(character), character_url(character.id) %>
-        (<%= t "views.events.age", age: character.age %>)
+        <%= link_to character[:name], character_url(character[:id]) %>
+        (<%= t "views.events.age", age: character[:age] %>)
       </div>
     </div>
 
@@ -16,7 +16,7 @@
         <%= t 'views.events.index.carrying' %>: 
       </div>
       <div class="cell cell-right"> 
-        <%= character.carrying_weight %>
+        <%= character[:carrying_weight].to_i %> g
         [<%= link_to t('views.events.index.inventory_page'), inventory_objects_url %>]
       </div>
     </div>

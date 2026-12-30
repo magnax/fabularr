@@ -1,4 +1,4 @@
-<section id="current_character" data-id="<%= character.id %>">
+<section id="current_character" data-id="<%= character[:id] %>">
   <div class="title-bar">
     <%= t('views.character_info') %>
   </div>
@@ -15,7 +15,7 @@
 
 <section id="events" data-location-id="<%= location[:id] %>" style="clear: both;">
   <div class="title-bar">
-    <%= t 'views.events.title' %>: <%= character.name_for(character) %>
+    <%= t 'views.events.title' %>: <%= character[:name] %>
   </div>
   <%= render partial: 'events/events', locals: { events: events } %>
 </section>

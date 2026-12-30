@@ -15,7 +15,7 @@ module Events
       {
         animals: animals,
         buildings: buildings,
-        character: @character,
+        character: Characters::InfoService.call(@character),
         characters: map_characters,
         events: events,
         items: items,

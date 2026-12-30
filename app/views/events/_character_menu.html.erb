@@ -2,18 +2,18 @@
   <div style="margin:4px 0;">
       <%= link_to t('views.events.index.write_note'), new_note_url, class: 'char-action' %>
     </div>
-  <% if character.location %>
+  <% if character[:location_id] %>
     <div style="margin:3px 0;">
       <%= link_to t('views.events.index.build_menu'), recipes_url, class: 'char-action' %>
     </div>
-    <% if character.location.town? %>
+    <% if character[:location][:town] %>
       <div style="margin:4px 0;">
-          <%= link_to t('views.events.index.build_road'), road_new_projects_url(location_id: character.location_id), class: 'char-action' %>
+          <%= link_to t('views.events.index.build_road'), road_new_projects_url(location_id: character[:location_id]), class: 'char-action' %>
       </div>
     <% end %>
   <% end %>
 
-  <% if character.can_start_travel? %>
+  <% if character[:can_start_travel] %>
     <div style="margin:3px 0;">
       <%= link_to t('views.events.index.travel'), new_traveller_url, class: 'char-action' %>
     </div>

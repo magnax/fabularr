@@ -44,4 +44,20 @@ class EventsIndexCharacterInfoTest < ActionDispatch::IntegrationTest
     assert_no_link nil, title: 'Join project',
                         href: "#{host}/en/projects/#{project_auto.id}/join"
   end
+
+  test 'show carrying weight' do
+    fabular_city = create(:location)
+    character = create(:character, name: 'Magnus', location: fabular_city, user: @user)
+    stone = create(:resource, key: 'stone')
+    create(:inventory_object, character: character, subject: stone, amount: 321)
+
+    sign_in
+    click_link 'Magnus'
+
+    assert_equal 200, page.status_code
+
+    assert_content 'Carrying:'
+    assert_content '321 g'
+    assert_link 'Inventory'
+  end
 end
